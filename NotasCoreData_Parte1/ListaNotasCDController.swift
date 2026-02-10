@@ -38,7 +38,7 @@ final class ListaNotasCDController: UITableViewController, NSFetchedResultsContr
                                          sectionNameKeyPath: nil,
                                          cacheName: nil)
 
-        // ✅ CLAVE: suscribirse a cambios del contexto
+        //  CLAVE: suscribirse a cambios del contexto
         frc.delegate = self
 
         do {
@@ -69,6 +69,27 @@ final class ListaNotasCDController: UITableViewController, NSFetchedResultsContr
         cell.textLabel?.text = (nota.texto?.isEmpty == false) ? nota.texto : "(sin texto)"
         return cell
     }
+    
+    override func tableView(_ tableView: UITableView,
+                            commit editingStyle: UITableViewCell.EditingStyle,
+                            forRowAt indexPath: IndexPath) {
+        if editingStyle == .delete {
+            let nota = frc.object(at: indexPath)
+            context.delete(nota)
+
+            do {
+                try context.save()
+            } catch {
+                print("Error borrando Nota:", error)
+                context.rollback()
+            }
+        }
+    }
+
+    
+    
+    
+    
 
     // MARK: - NSFetchedResultsControllerDelegate (refresco automático)
 
