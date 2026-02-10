@@ -8,7 +8,7 @@
 import UIKit
 import CoreData
 
-final class NuevaLibretaViewController: UIViewController {
+final class NuevaController: UIViewController {
 
     @IBOutlet weak var textoTextView: UITextView!
 
@@ -17,9 +17,19 @@ final class NuevaLibretaViewController: UIViewController {
             .persistentContainer.viewContext
     }
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Nueva libreta"
+    }
+
     @IBAction func guardarTapped(_ sender: UIButton) {
+        let nombre = (textoTextView.text ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !nombre.isEmpty else { return }
+
         let libreta = Libreta(context: context)
-        libreta.nombre = textoTextView.text
+        libreta.nombre = nombre
 
         do {
             try context.save()
@@ -27,6 +37,7 @@ final class NuevaLibretaViewController: UIViewController {
             dismiss(animated: true)
         } catch {
             print("Error guardando libreta:", error)
+            context.rollback()
         }
     }
 
@@ -34,3 +45,4 @@ final class NuevaLibretaViewController: UIViewController {
         textoTextView.text = ""
     }
 }
+
