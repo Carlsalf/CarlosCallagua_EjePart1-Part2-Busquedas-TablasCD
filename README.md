@@ -1,4 +1,4 @@
-# NotasCoreData – Parte 1 y Parte 2
+# NotasCoreData – Parte 1, Parte 2, Busquedas y Tablas CD.
 
 Ejercicios de la asignatura Persistencia de Datos (iOS).
 
