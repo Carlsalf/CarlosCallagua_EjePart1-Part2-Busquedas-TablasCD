@@ -79,8 +79,8 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" spacing="87" translatesAutoresizingMaskIntoConstraints="NO" id="Y0G-w6-TqC">
-                                <rect key="frame" x="20" y="568" width="353" height="34.333333333333371"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="87" translatesAutoresizingMaskIntoConstraints="NO" id="Y0G-w6-TqC">
+                                <rect key="frame" x="20" y="134" width="353" height="34.333333333333343"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5on-HE-jQ1">
                                         <rect key="frame" x="0.0" y="0.0" width="133" height="34.333333333333336"/>
@@ -100,30 +100,34 @@
                                     </button>
                                 </subviews>
                             </stackView>
-                            <pickerView contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NLh-Eo-54w">
-                                <rect key="frame" x="0.0" y="424" width="393" height="162"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="120" id="8ux-Bg-Tkd"/>
-                                </constraints>
-                            </pickerView>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Ve3-lM-8AT">
-                                <rect key="frame" x="76" y="317" width="240" height="128"/>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Ve3-lM-8AT">
+                                <rect key="frame" x="16" y="184.33333333333334" width="361" height="406.66666666666663"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <mutableString key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</mutableString>
                                 <color key="textColor" systemColor="labelColor"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
+                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NLh-Eo-54w">
+                                <rect key="frame" x="-16" y="599" width="393" height="120"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="120" id="8ux-Bg-Tkd"/>
+                                </constraints>
+                            </pickerView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="a2D-42-sty"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="Y0G-w6-TqC" secondAttribute="trailing" constant="20" id="0Tn-XX-2Ha"/>
-                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="top" secondItem="NLh-Eo-54w" secondAttribute="bottom" constant="8" id="Qz5-LZ-lSE"/>
-                            <constraint firstItem="NLh-Eo-54w" firstAttribute="leading" secondItem="8Rw-Mg-7lW" secondAttribute="leading" id="Xn0-na-M6o"/>
-                            <constraint firstItem="NLh-Eo-54w" firstAttribute="top" secondItem="Ve3-lM-8AT" secondAttribute="bottom" constant="8" id="dqa-zo-rwl"/>
-                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="leading" secondItem="a2D-42-sty" secondAttribute="leading" constant="20" id="hZb-Pg-8cX"/>
-                            <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="NLh-Eo-54w" secondAttribute="trailing" id="nV5-q1-a7N"/>
+                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="top" secondItem="a2D-42-sty" secondAttribute="top" constant="16" id="1rP-xH-WU7"/>
+                            <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="NLh-Eo-54w" secondAttribute="trailing" constant="16" id="9vG-DU-pIM"/>
+                            <constraint firstItem="a2D-42-sty" firstAttribute="leading" secondItem="NLh-Eo-54w" secondAttribute="leading" constant="16" id="T5A-jd-SrR"/>
+                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="leading" secondItem="a2D-42-sty" secondAttribute="leading" constant="20" id="Ww6-f1-JkG"/>
+                            <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="Ve3-lM-8AT" secondAttribute="trailing" constant="16" id="ij6-kl-Dgm"/>
+                            <constraint firstItem="NLh-Eo-54w" firstAttribute="bottom" secondItem="a2D-42-sty" secondAttribute="bottom" constant="-16" id="jEc-gD-zpe"/>
+                            <constraint firstItem="Ve3-lM-8AT" firstAttribute="top" secondItem="Y0G-w6-TqC" secondAttribute="bottom" constant="16" id="mKr-Jl-rxd"/>
+                            <constraint firstItem="NLh-Eo-54w" firstAttribute="top" secondItem="Ve3-lM-8AT" secondAttribute="bottom" constant="8" id="pf3-bO-GO2"/>
+                            <constraint firstItem="Ve3-lM-8AT" firstAttribute="leading" secondItem="a2D-42-sty" secondAttribute="leading" constant="16" id="sVX-gC-C44"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Nueva" image="pencil" catalog="system" id="w8s-k3-BcN"/>
@@ -163,7 +167,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" textLabel="rp2-l9-KIv" style="IBUITableViewCellStyleDefault" id="ZKq-gA-dr1">
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="miCeldaCD" textLabel="rp2-l9-KIv" style="IBUITableViewCellStyleDefault" id="ZKq-gA-dr1">
                                 <rect key="frame" x="0.0" y="50" width="393" height="51"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZKq-gA-dr1" id="qjq-CN-zRR">
@@ -204,12 +208,50 @@
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="pzM-3X-950" kind="relationship" relationship="rootViewController" id="u2D-Qm-2gA"/>
+                        <segue destination="Az6-Ag-pUS" kind="relationship" relationship="rootViewController" id="KBH-yb-SUc"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="aT5-sQ-gc7" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-3028.2442748091603" y="1225.3521126760563"/>
+        </scene>
+        <!--Lista NotasCD Controller-->
+        <scene sceneID="YbE-rs-ioU">
+            <objects>
+                <tableViewController id="Az6-Ag-pUS" customClass="ListaNotasCDController" customModule="NotasCoreData_Parte1" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="LYS-ou-1xp">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MiCeldaCD" textLabel="fb1-KG-tQd" style="IBUITableViewCellStyleDefault" id="yhB-Ur-OFp">
+                                <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="yhB-Ur-OFp" id="4TI-TG-mtW">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="fb1-KG-tQd">
+                                            <rect key="frame" x="20" y="0.0" width="353" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Az6-Ag-pUS" id="R6j-n9-Gsz"/>
+                            <outlet property="delegate" destination="Az6-Ag-pUS" id="At2-x6-WsO"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="H4w-au-sIE"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nf5-DV-kLt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-3518" y="1873"/>
         </scene>
     </scenes>
     <resources>
