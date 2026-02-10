@@ -8,7 +8,11 @@
 import UIKit
 import CoreData
 
-final class ListaNotasController: UITableViewController {
+final class ListaNotasController: UITableViewController, UISearchResultsUpdating {
+
+    // MARK: - Search
+    private let searchController = UISearchController(searchResultsController: nil)
+    private let throttler = Throttler(minimumDelay: 0.5)
 
     // Conecta el botón "+" del NavigationItem a este IBAction
     @IBAction func nuevaLibretaTapped(_ sender: UIBarButtonItem) {
@@ -29,27 +33,57 @@ final class ListaNotasController: UITableViewController {
 
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 60
+
+        // UISearchController (barra de búsqueda)
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.placeholder = "Buscar texto"
+        searchController.searchBar.sizeToFit()
+        tableView.tableHeaderView = searchController.searchBar
+        definesPresentationContext = true
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         cargarNotas()
-
-        // DEBUG (temporal): para confirmar que se crean libretas
-        imprimirLibretasEnConsola()
     }
 
+    // MARK: - Cargar / Buscar Notas
+
     private func cargarNotas() {
+        fetchNotas(filtro: nil)
+    }
+
+    private func fetchNotas(filtro texto: String?) {
         let request: NSFetchRequest<Nota> = Nota.fetchRequest()
 
-        // Si tienes atributo fecha en Nota y quieres ordenar:
-        // request.sortDescriptors = [NSSortDescriptor(key: "fecha", ascending: false)]
+        // Orden inverso por fecha: más reciente -> más antigua
+        request.sortDescriptors = [
+            NSSortDescriptor(key: "fecha", ascending: false)
+        ]
+
+        let q = (texto ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if !q.isEmpty {
+            // CONTAINS[cd] => no distingue mayúsculas/minúsculas ni tildes
+            request.predicate = NSPredicate(format: "texto CONTAINS[cd] %@", q)
+        } else {
+            request.predicate = nil
+        }
 
         do {
             listaNotas = try context.fetch(request)
             tableView.reloadData()
         } catch {
-            print("Error fetch Nota:", error)
+            print("Error fetchNotas:", error)
+        }
+    }
+
+    // Se llama cada vez que cambia el texto de búsqueda (con throttling)
+    func updateSearchResults(for searchController: UISearchController) {
+        throttler.throttle { [weak self] in
+            guard let self = self else { return }
+            self.fetchNotas(filtro: searchController.searchBar.text)
         }
     }
 
@@ -75,22 +109,19 @@ final class ListaNotasController: UITableViewController {
             let nombreRaw = alert.textFields?.first?.text ?? ""
             let nombre = nombreRaw.trimmingCharacters(in: .whitespacesAndNewlines)
 
-            if nombre.isEmpty {
-                // Si quieres, puedes mostrar aviso, pero con esto basta
-                print(" Nombre vacío: no se crea libreta")
+            guard !nombre.isEmpty else {
+                print("Nombre vacío: no se crea libreta")
                 return
             }
 
-            // 1) Crear objeto Libreta
             let libreta = Libreta(context: self.context)
             libreta.nombre = nombre
 
-            // 2) Guardar en Core Data
             do {
                 try self.context.save()
-                print(" Libreta guardada:", nombre)
+                print("Libreta guardada:", nombre)
             } catch {
-                print(" Error guardando Libreta:", error)
+                print("Error guardando Libreta:", error)
                 self.context.rollback()
 
                 let errAlert = UIAlertController(
@@ -107,17 +138,6 @@ final class ListaNotasController: UITableViewController {
         alert.addAction(crear)
 
         present(alert, animated: true)
-    }
-
-    private func imprimirLibretasEnConsola() {
-        let request: NSFetchRequest<Libreta> = Libreta.fetchRequest()
-        do {
-            let libretas = try context.fetch(request)
-            let nombres = libretas.compactMap { $0.nombre }
-            print(" Libretas (\(nombres.count)):", nombres)
-        } catch {
-            print("Error fetch Libreta:", error)
-        }
     }
 
     // MARK: - UITableViewDataSource
@@ -139,9 +159,6 @@ final class ListaNotasController: UITableViewController {
         cell.textLabel?.numberOfLines = 0
         cell.textLabel?.lineBreakMode = .byWordWrapping
         cell.textLabel?.text = texto.isEmpty ? "(sin texto)" : texto
-
-        // (Para más adelante) mostrar nombre de libreta en el detalle si cambias la celda a "Subtitle"
-        // cell.detailTextLabel?.text = nota.libreta?.nombre ?? ""
 
         return cell
     }
