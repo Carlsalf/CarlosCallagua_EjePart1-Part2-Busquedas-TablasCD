@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5lu-XT-j17">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Tab Bar Controller-->
+        <scene sceneID="POc-z7-7Sm">
+            <objects>
+                <tabBarController id="5lu-XT-j17" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="zLX-Og-dFZ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="uJb-YN-Lb1" kind="relationship" relationship="viewControllers" id="5V3-t3-Nyk"/>
+                        <segue destination="wa0-fw-iHq" kind="relationship" relationship="viewControllers" id="TIg-zp-UFR"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="yBM-qS-Fdv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-887.78625954198469" y="483.80281690140845"/>
+        </scene>
+        <!--Lista Notas Controller-->
+        <scene sceneID="6WN-Og-qqu">
+            <objects>
+                <tableViewController id="vLx-5K-mYT" customClass="ListaNotasController" customModule="NotasCoreData_Parte1" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="P7y-MF-qWz">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MiCelda" textLabel="dWy-RL-oAf" style="IBUITableViewCellStyleDefault" id="g1G-RQ-mZi">
+                                <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="g1G-RQ-mZi" id="lM1-xV-qR9">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dWy-RL-oAf">
+                                            <rect key="frame" x="20" y="0.0" width="353" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="vLx-5K-mYT" id="UfR-cU-KIP"/>
+                            <outlet property="delegate" destination="vLx-5K-mYT" id="Gct-ze-xL6"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="uF7-5z-ekZ">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="s5S-xs-EkC">
+                            <connections>
+                                <action selector="nuevaLibretaTapped:" destination="vLx-5K-mYT" id="tNs-lw-Aui"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="xMR-sB-8Mh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1689.3129770992366" y="578.87323943661977"/>
+        </scene>
+        <!--Nueva-->
+        <scene sceneID="4JF-5J-wnA">
+            <objects>
+                <viewController id="wa0-fw-iHq" customClass="NuevaController" customModule="NotasCoreData_Parte1" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8Rw-Mg-7lW">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" spacing="87" translatesAutoresizingMaskIntoConstraints="NO" id="Y0G-w6-TqC">
+                                <rect key="frame" x="20" y="568" width="353" height="34.333333333333371"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5on-HE-jQ1">
+                                        <rect key="frame" x="0.0" y="0.0" width="133" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Guardar"/>
+                                        <connections>
+                                            <action selector="guardarTapped:" destination="wa0-fw-iHq" eventType="touchUpInside" id="osc-bS-ELh"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UNE-uR-JiC">
+                                        <rect key="frame" x="220" y="0.0" width="133" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Limpiar"/>
+                                        <connections>
+                                            <action selector="limpiarTapped:" destination="wa0-fw-iHq" eventType="touchUpInside" id="0Oe-2j-caP"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <pickerView contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NLh-Eo-54w">
+                                <rect key="frame" x="0.0" y="424" width="393" height="162"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="120" id="8ux-Bg-Tkd"/>
+                                </constraints>
+                            </pickerView>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Ve3-lM-8AT">
+                                <rect key="frame" x="76" y="317" width="240" height="128"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="a2D-42-sty"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="Y0G-w6-TqC" secondAttribute="trailing" constant="20" id="0Tn-XX-2Ha"/>
+                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="top" secondItem="NLh-Eo-54w" secondAttribute="bottom" constant="8" id="Qz5-LZ-lSE"/>
+                            <constraint firstItem="NLh-Eo-54w" firstAttribute="leading" secondItem="8Rw-Mg-7lW" secondAttribute="leading" id="Xn0-na-M6o"/>
+                            <constraint firstItem="NLh-Eo-54w" firstAttribute="top" secondItem="Ve3-lM-8AT" secondAttribute="bottom" constant="8" id="dqa-zo-rwl"/>
+                            <constraint firstItem="Y0G-w6-TqC" firstAttribute="leading" secondItem="a2D-42-sty" secondAttribute="leading" constant="20" id="hZb-Pg-8cX"/>
+                            <constraint firstItem="a2D-42-sty" firstAttribute="trailing" secondItem="NLh-Eo-54w" secondAttribute="trailing" id="nV5-q1-a7N"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Nueva" image="pencil" catalog="system" id="w8s-k3-BcN"/>
+                    <connections>
+                        <outlet property="textoTextView" destination="Ve3-lM-8AT" id="MCQ-Wb-leP"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="wLM-TR-ylJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2492.3664122137402" y="-98.591549295774655"/>
+        </scene>
+        <!--Item-->
+        <scene sceneID="NRI-hF-KRR">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="uJb-YN-Lb1" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Item" id="WAg-VG-1oy"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="vP8-1g-aGI">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="vLx-5K-mYT" kind="relationship" relationship="rootViewController" id="DGB-b5-QoF"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="67O-rM-WKF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2616.030534351145" y="578.87323943661977"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="pencil" catalog="system" width="128" height="113"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

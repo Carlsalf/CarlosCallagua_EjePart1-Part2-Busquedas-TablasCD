@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24512" systemVersion="25C56" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Libreta" representedClassName="Libreta" syncable="YES" codeGenerationType="class">
+        <attribute name="nombre" optional="YES" attributeType="String"/>
+        <relationship name="notas" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Nota" inverseName="libreta" inverseEntity="Nota"/>
+    </entity>
+    <entity name="Nota" representedClassName="Nota" syncable="YES" codeGenerationType="class">
+        <attribute name="fecha" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="texto" optional="YES" attributeType="String"/>
+        <relationship name="libreta" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Libreta" inverseName="notas" inverseEntity="Libreta"/>
+    </entity>
+</model>
