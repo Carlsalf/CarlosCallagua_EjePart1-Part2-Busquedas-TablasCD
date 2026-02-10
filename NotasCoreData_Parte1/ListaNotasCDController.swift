@@ -8,7 +8,7 @@
 import UIKit
 import CoreData
 
-final class ListaNotasCDController: UITableViewController {
+final class ListaNotasCDController: UITableViewController, NSFetchedResultsControllerDelegate {
 
     private var context: NSManagedObjectContext {
         (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
@@ -38,6 +38,9 @@ final class ListaNotasCDController: UITableViewController {
                                          sectionNameKeyPath: nil,
                                          cacheName: nil)
 
+        // ✅ CLAVE: suscribirse a cambios del contexto
+        frc.delegate = self
+
         do {
             try frc.performFetch()
             print("Notas CD -> \(frc.fetchedObjects?.count ?? 0) notas")
@@ -46,6 +49,8 @@ final class ListaNotasCDController: UITableViewController {
             print("Error performFetch:", error)
         }
     }
+
+    // MARK: - UITableViewDataSource
 
     override func numberOfSections(in tableView: UITableView) -> Int {
         frc.sections?.count ?? 1
@@ -57,9 +62,68 @@ final class ListaNotasCDController: UITableViewController {
 
     override func tableView(_ tableView: UITableView,
                             cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+
         let cell = tableView.dequeueReusableCell(withIdentifier: "MiCeldaCD", for: indexPath)
         let nota = frc.object(at: indexPath)
-        cell.textLabel?.text = nota.texto ?? "(sin texto)"
+        cell.textLabel?.numberOfLines = 0
+        cell.textLabel?.text = (nota.texto?.isEmpty == false) ? nota.texto : "(sin texto)"
         return cell
     }
+
+    // MARK: - NSFetchedResultsControllerDelegate (refresco automático)
+
+    func controllerWillChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
+        tableView.beginUpdates()
+    }
+
+    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
+        tableView.endUpdates()
+    }
+
+    func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>,
+                    didChange anObject: Any,
+                    at indexPath: IndexPath?,
+                    for type: NSFetchedResultsChangeType,
+                    newIndexPath: IndexPath?) {
+
+        switch type {
+        case .insert:
+            if let newIndexPath = newIndexPath {
+                tableView.insertRows(at: [newIndexPath], with: .automatic)
+            }
+        case .delete:
+            if let indexPath = indexPath {
+                tableView.deleteRows(at: [indexPath], with: .automatic)
+            }
+        case .update:
+            if let indexPath = indexPath {
+                tableView.reloadRows(at: [indexPath], with: .automatic)
+            }
+        case .move:
+            if let indexPath = indexPath {
+                tableView.deleteRows(at: [indexPath], with: .automatic)
+            }
+            if let newIndexPath = newIndexPath {
+                tableView.insertRows(at: [newIndexPath], with: .automatic)
+            }
+        @unknown default:
+            break
+        }
+    }
+
+    func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>,
+                    didChange sectionInfo: NSFetchedResultsSectionInfo,
+                    atSectionIndex sectionIndex: Int,
+                    for type: NSFetchedResultsChangeType) {
+
+        switch type {
+        case .insert:
+            tableView.insertSections(IndexSet(integer: sectionIndex), with: .automatic)
+        case .delete:
+            tableView.deleteSections(IndexSet(integer: sectionIndex), with: .automatic)
+        default:
+            break
+        }
+    }
 }
+
