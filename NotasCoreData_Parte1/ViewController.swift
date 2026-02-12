@@ -53,7 +53,7 @@ final class ViewController: UIViewController {
         }
 
         let nota = Nota(context: context)
-        nota.texto = texto
+        nota.contenido = texto
 
         do {
             try context.save()

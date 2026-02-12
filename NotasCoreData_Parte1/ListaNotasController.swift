@@ -154,7 +154,7 @@ final class ListaNotasController: UITableViewController, UISearchResultsUpdating
         let cell = tableView.dequeueReusableCell(withIdentifier: "MiCelda", for: indexPath)
 
         let nota = listaNotas[indexPath.row]
-        let texto = (nota.texto ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let texto = (nota.contenido ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
 
         cell.textLabel?.numberOfLines = 0
         cell.textLabel?.lineBreakMode = .byWordWrapping

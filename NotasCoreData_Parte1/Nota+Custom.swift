@@ -6,12 +6,12 @@
 //
 
 import Foundation
+import CoreData
 
 extension Nota {
-    // Devuelve la primera letra del texto (para secciones)
     @objc var inicial: String? {
-        guard let t = texto?.trimmingCharacters(in: .whitespacesAndNewlines),
-              let first = t.first else { return nil }
-        return String(first).uppercased()
+        guard let t = self.contenido?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !t.isEmpty else { return nil }
+        return String(t.prefix(1)).uppercased()
     }
 }

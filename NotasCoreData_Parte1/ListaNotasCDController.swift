@@ -25,16 +25,18 @@ final class ListaNotasCDController: UITableViewController, NSFetchedResultsContr
     private func configurarFRC() {
         let request: NSFetchRequest<Nota> = Nota.fetchRequest()
 
-        //  Para secciones por inicial, ordenamos por texto (NO por fecha)
+        //  Parte2: ordenamos por "contenido" (ya no existe "texto")
         request.sortDescriptors = [
-            NSSortDescriptor(key: "texto", ascending: true)
+            NSSortDescriptor(key: "contenido", ascending: true)
         ]
 
         //  Agrupar por la propiedad calculada "inicial" (Nota+Custom.swift)
-        frc = NSFetchedResultsController(fetchRequest: request,
-                                         managedObjectContext: context,
-                                         sectionNameKeyPath: "inicial",
-                                         cacheName: nil)
+        frc = NSFetchedResultsController(
+            fetchRequest: request,
+            managedObjectContext: context,
+            sectionNameKeyPath: "inicial",
+            cacheName: nil
+        )
 
         frc.delegate = self
 
@@ -57,7 +59,6 @@ final class ListaNotasCDController: UITableViewController, NSFetchedResultsContr
         frc.sections?[section].numberOfObjects ?? 0
     }
 
-    //  Título de la sección (A, B, C...)
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         frc.sections?[section].name
     }
@@ -68,7 +69,7 @@ final class ListaNotasCDController: UITableViewController, NSFetchedResultsContr
         let cell = tableView.dequeueReusableCell(withIdentifier: "MiCeldaCD", for: indexPath)
         let nota = frc.object(at: indexPath)
 
-        let texto = (nota.texto ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let texto = (nota.contenido ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         cell.textLabel?.numberOfLines = 0
         cell.textLabel?.text = texto.isEmpty ? "(sin texto)" : texto
 

@@ -1,5 +1,10 @@
-.DS_Store
-**/.DS_Store
-xcuserdata/
-**/xcuserdata/
+# Xcode user-specific
 *.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+
+# Derived data
+DerivedData/
+
+# macOS
+.DS_Store
